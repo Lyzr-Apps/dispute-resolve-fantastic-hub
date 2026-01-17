@@ -1,0 +1,53 @@
+{
+  "agent_name": "Evidence Analysis Agent",
+  "agent_id": "696bdef59ea90559bbf4054f",
+  "test_message": "Analyze evidence for case DISP-2026-001: Card network confirms merchant TechGadgets Inc, customer statement denies transaction, fraud detection flagged unusual location (500 miles from home), cardholder had card in possession, transaction amount $1250",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-17T19:15:51.286931",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "DISP-2026-001",
+      "evidence_sources": [
+        "Card Network",
+        "Customer Statement",
+        "Fraud Detection System"
+      ],
+      "documents_collected": {
+        "customer_statements": 1,
+        "transaction_receipts": 0,
+        "merchant_responses": 0,
+        "network_logs": 1,
+        "fraud_reports": 1
+      },
+      "authenticity_validation": {
+        "all_authentic": true,
+        "suspicious_documents": [],
+        "validation_details": "All collected documents are authentic with no signs of tampering."
+      },
+      "evidence_completeness_score": 0.6,
+      "evidence_consistency_score": 0.5,
+      "overall_confidence_score": 0.55,
+      "discrepancies_found": [
+        "Customer denies transaction.",
+        "Fraud detection flagged location 500 miles from home.",
+        "Customer claims possession of the card during transaction."
+      ],
+      "human_review_required": true,
+      "human_review_reason": "Inconsistencies between customer statement, location flag by fraud detection, and cardholder possession.",
+      "recommendation": "Escalate",
+      "next_steps": [
+        "Obtain merchant response to verify transaction details.",
+        "Contact cardholder for additional information on travel or possible card misuse.",
+        "Analyze transaction timing and location for possible card cloning."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Evidence Analysis Agent",
+      "timestamp": "2023-10-24T14:35:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispute_id\": \"DISP-2026-001\",\n    \"evidence_sources\": [\"Card Network\", \"Customer Statement\", \"Fraud Detection System\"],\n    \"documents_collected\": {\n      \"customer_statements\": 1,\n      \"transaction_receipts\": 0,\n      \"merchant_responses\": 0,\n      \"network_logs\": 1,\n      \"fraud_reports\": 1\n    },\n    \"authenticity_validation\": {\n      \"all_authentic\": true,\n      \"suspicious_documents\": [],\n      \"validation_details\": \"All collected documents are authentic with no signs of tampering.\"\n    },\n    \"evidence_completeness_score\": 0.6,\n    \"evidence_consistency_score\": 0.5,\n    \"overall_confidence_score\": 0.55,\n    \"discrepancies_found\": [\n      \"Customer denies transaction.\",\n      \"Fraud detection flagged location 500 miles from home.\",\n      \"Customer claims possession of the card during transaction.\"\n    ],\n    \"human_review_required\": true,\n    \"human_review_reason\": \"Inconsistencies between customer statement, location flag by fraud detection, and cardholder possession.\",\n    \"recommendation\": \"Escalate\",\n    \"next_steps\": [\n      \"Obtain merchant response to verify transaction details.\",\n      \"Contact cardholder for additional information on travel or possible card misuse.\",\n      \"Analyze transaction timing and location for possible card cloning.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Evidence Analysis Agent\",\n    \"timestamp\": \"2023-10-24T14:35:00Z\"\n  }\n}"
+}

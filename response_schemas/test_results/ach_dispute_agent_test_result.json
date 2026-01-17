@@ -1,0 +1,39 @@
+{
+  "agent_name": "ACH Dispute Agent",
+  "agent_id": "696bdeb7a5272eccb326e31b",
+  "test_message": "Customer disputes unauthorized ACH debit of $450 from merchant 'Premium Subscriptions LLC', transaction date 01/14/2026, ACH trace number 021000021123456",
+  "expected_purpose": "processor",
+  "timestamp": "2026-01-17T19:15:41.612054",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "DSP-00123",
+      "ach_transaction_type": "Debit",
+      "originator_name": "Premium Subscriptions LLC",
+      "originator_id": "ORG-67894",
+      "rdfi_odfi_status": "RDFI",
+      "return_eligible": true,
+      "return_reason_code": "R10",
+      "settlement_date": "2026-01-15",
+      "return_deadline": "2026-02-14",
+      "days_remaining": 30,
+      "originator_response": "Pending originator documentation",
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 10,
+      "confidence_score": 0.9,
+      "next_steps": [
+        "Submit return request through ACH network",
+        "Notify customer of provisional credit",
+        "Await originator's response documentation",
+        "Track settlement and update customer"
+      ]
+    },
+    "metadata": {
+      "agent_name": "ACH Dispute Agent",
+      "timestamp": "2026-01-14T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispute_id\": \"DSP-00123\",\n    \"ach_transaction_type\": \"Debit\",\n    \"originator_name\": \"Premium Subscriptions LLC\",\n    \"originator_id\": \"ORG-67894\",\n    \"rdfi_odfi_status\": \"RDFI\",\n    \"return_eligible\": true,\n    \"return_reason_code\": \"R10\",\n    \"settlement_date\": \"2026-01-15\",\n    \"return_deadline\": \"2026-02-14\",\n    \"days_remaining\": 30,\n    \"originator_response\": \"Pending originator documentation\",\n    \"provisional_credit_recommended\": true,\n    \"estimated_resolution_days\": 10,\n    \"confidence_score\": 0.9,\n    \"next_steps\": [\n      \"Submit return request through ACH network\",\n      \"Notify customer of provisional credit\",\n      \"Await originator's response documentation\",\n      \"Track settlement and update customer\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"ACH Dispute Agent\",\n    \"timestamp\": \"2026-01-14T12:00:00Z\"\n  }\n}"
+}

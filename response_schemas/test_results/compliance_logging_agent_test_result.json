@@ -1,0 +1,48 @@
+{
+  "agent_name": "Compliance Logging Agent",
+  "agent_id": "696bdf4a9ea90559bbf40563",
+  "test_message": "Log compliance event: Case DISP-2026-001 Card Dispute, action=EVIDENCE_COLLECTED, timestamp=2026-01-17T10:30:00Z, data_sources=[Card_Network_API, Fraud_Detection_API], regulation=Reg_E",
+  "expected_purpose": "custom",
+  "timestamp": "2026-01-17T19:16:00.064398",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "audit_log_id": "AL-20260117-001",
+      "case_id": "DISP-2026-001",
+      "system_actions_logged": [
+        "EVIDENCE_COLLECTED for case DISP-2026-001"
+      ],
+      "inter_bank_communications": [
+        {
+          "timestamp": "2026-01-17T10:30:00Z",
+          "communication_type": "API Call",
+          "source": "Card_Network_API",
+          "destination": "Fraud_Detection_API",
+          "content_summary": "Evidence collected for card dispute under Reg E compliance"
+        }
+      ],
+      "audit_trail_complete": true,
+      "missing_documentation": [],
+      "regulatory_compliance": {
+        "regulation_e_compliant": true,
+        "regulation_z_compliant": false,
+        "compliance_gaps": []
+      },
+      "report_generated": true,
+      "report_id": "RPT-20260117-001",
+      "compliance_violations_found": false,
+      "violation_details": [],
+      "next_steps": [
+        "Review collected evidence for compliance completion",
+        "Finalize resolution of card dispute case DISP-2026-001"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance Logging Agent",
+      "timestamp": "2026-01-17T10:30:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"audit_log_id\": \"AL-20260117-001\",\n    \"case_id\": \"DISP-2026-001\",\n    \"system_actions_logged\": [\"EVIDENCE_COLLECTED for case DISP-2026-001\"],\n    \"inter_bank_communications\": [\n      {\n        \"timestamp\": \"2026-01-17T10:30:00Z\",\n        \"communication_type\": \"API Call\",\n        \"source\": \"Card_Network_API\",\n        \"destination\": \"Fraud_Detection_API\",\n        \"content_summary\": \"Evidence collected for card dispute under Reg E compliance\"\n      }\n    ],\n    \"audit_trail_complete\": true,\n    \"missing_documentation\": [],\n    \"regulatory_compliance\": {\n      \"regulation_e_compliant\": true,\n      \"regulation_z_compliant\": false,\n      \"compliance_gaps\": []\n    },\n    \"report_generated\": true,\n    \"report_id\": \"RPT-20260117-001\",\n    \"compliance_violations_found\": false,\n    \"violation_details\": [],\n    \"next_steps\": [\"Review collected evidence for compliance completion\", \"Finalize resolution of card dispute case DISP-2026-001\"]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Compliance Logging Agent\",\n    \"timestamp\": \"2026-01-17T10:30:00Z\"\n  }\n}"
+}

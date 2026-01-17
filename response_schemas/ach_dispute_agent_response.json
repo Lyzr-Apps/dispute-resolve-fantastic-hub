@@ -1,0 +1,91 @@
+{
+  "agent_name": "ACH Dispute Agent",
+  "agent_id": "696bdeb7a5272eccb326e31b",
+  "agent_purpose": "processor",
+  "description": "Processes ACH (Automated Clearing House) transaction disputes including unauthorized debits and credits",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_id": "string",
+      "ach_transaction_type": "string",
+      "originator_name": "string",
+      "originator_id": "string",
+      "rdfi_odfi_status": "string",
+      "return_eligible": "boolean",
+      "return_reason_code": "string",
+      "settlement_date": "string",
+      "return_deadline": "string",
+      "days_remaining": "number",
+      "originator_response": "string",
+      "provisional_credit_recommended": "boolean",
+      "estimated_resolution_days": "number",
+      "confidence_score": "number",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "ach_transaction_type": "Debit",
+      "originator_name": "ABC Corp",
+      "originator_id": "O123456",
+      "rdfi_odfi_status": "RDFI",
+      "return_eligible": true,
+      "return_reason_code": "R01",
+      "settlement_date": "2023-10-15T00:00:00Z",
+      "return_deadline": "2023-10-22T00:00:00Z",
+      "days_remaining": 7,
+      "originator_response": "Pending investigation",
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 10,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Notify the originator of the dispute.",
+        "Prepare the documentation for ACH return process.",
+        "Await response from originator."
+      ]
+    },
+    "metadata": {
+      "agent_name": "ACH Dispute Agent",
+      "timestamp": "2023-10-13T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:39.974724",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "ach_transaction_type": "Debit",
+      "originator_name": "ABC Corp",
+      "originator_id": "O123456",
+      "rdfi_odfi_status": "RDFI",
+      "return_eligible": true,
+      "return_reason_code": "R01",
+      "settlement_date": "2023-10-15T00:00:00Z",
+      "return_deadline": "2023-10-22T00:00:00Z",
+      "days_remaining": 7,
+      "originator_response": "Pending investigation",
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 10,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Notify the originator of the dispute.",
+        "Prepare the documentation for ACH return process.",
+        "Await response from originator."
+      ]
+    },
+    "metadata": {
+      "agent_name": "ACH Dispute Agent",
+      "timestamp": "2023-10-13T12:00:00Z"
+    }
+  }
+}

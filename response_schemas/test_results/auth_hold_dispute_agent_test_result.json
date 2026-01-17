@@ -1,0 +1,39 @@
+{
+  "agent_name": "Auth Hold Dispute Agent",
+  "agent_id": "696bdee0a5272eccb326e32c",
+  "test_message": "Customer reports authorization hold of $350 from 'Budget Car Rental' placed 01/10/2026, rental completed 01/12/2026 but hold still active as of 01/17/2026",
+  "expected_purpose": "processor",
+  "timestamp": "2026-01-17T19:15:47.650300",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "authorization_code": "AUTH123456",
+      "merchant_name": "Budget Car Rental",
+      "hold_amount": 350.0,
+      "hold_placed_date": "2026-01-10T00:00:00Z",
+      "hold_expiration_date": "2026-01-17T00:00:00Z",
+      "days_until_expiration": 0,
+      "merchant_response": "Pending",
+      "release_request_sent": true,
+      "release_eligible": true,
+      "actual_transaction_amount": 350.0,
+      "amount_mismatch": false,
+      "provisional_credit_recommended": false,
+      "estimated_resolution_days": 3,
+      "confidence_score": 0.9,
+      "next_steps": [
+        "Follow up with Budget Car Rental for release confirmation",
+        "Inform customer hold should expire within 3 days",
+        "Monitor account for expiration confirmation"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Auth Hold Dispute Agent",
+      "timestamp": "2026-01-17T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispute_id\": \"D123456789\",\n    \"authorization_code\": \"AUTH123456\",\n    \"merchant_name\": \"Budget Car Rental\",\n    \"hold_amount\": 350.00,\n    \"hold_placed_date\": \"2026-01-10T00:00:00Z\",\n    \"hold_expiration_date\": \"2026-01-17T00:00:00Z\",\n    \"days_until_expiration\": 0,\n    \"merchant_response\": \"Pending\",\n    \"release_request_sent\": true,\n    \"release_eligible\": true,\n    \"actual_transaction_amount\": 350.00,\n    \"amount_mismatch\": false,\n    \"provisional_credit_recommended\": false,\n    \"estimated_resolution_days\": 3,\n    \"confidence_score\": 0.9,\n    \"next_steps\": [\n      \"Follow up with Budget Car Rental for release confirmation\",\n      \"Inform customer hold should expire within 3 days\",\n      \"Monitor account for expiration confirmation\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Auth Hold Dispute Agent\",\n    \"timestamp\": \"2026-01-17T12:00:00Z\"\n  }\n}"
+}

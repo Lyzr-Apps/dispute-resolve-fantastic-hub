@@ -1,0 +1,38 @@
+{
+  "agent_name": "Dispute Classification Agent",
+  "agent_id": "696bde77a5272eccb326e30e",
+  "test_message": "Customer reports unauthorized charge of $1,250 at merchant 'TechGadgets Inc' on Visa card ending 4532, transaction date 01/15/2026. Customer states they never made this purchase and card was in their possession.",
+  "expected_purpose": "classification",
+  "timestamp": "2026-01-17T19:15:18.004964",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispute_type": "Card",
+      "transaction_id": "unknown",
+      "amount": 1250,
+      "transaction_date": "2026-01-15",
+      "merchant_name": "TechGadgets Inc",
+      "customer_statement": "Customer states they never made this purchase and card was in their possession.",
+      "extracted_parameters": {
+        "account_number": "unknown",
+        "card_last_four": "4532",
+        "location": "unknown",
+        "dispute_reason": "Unauthorized charge"
+      },
+      "confidence_score": 0.95,
+      "missing_fields": [
+        "transaction_id",
+        "account_number",
+        "location"
+      ],
+      "classification_rationale": "The dispute involves an unauthorized transaction on a card, and all information points to it being a card-related issue."
+    },
+    "metadata": {
+      "agent_name": "Dispute Classification Agent",
+      "timestamp": "2023-11-23T13:32:22Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispute_type\": \"Card\",\n    \"transaction_id\": \"unknown\",\n    \"amount\": 1250,\n    \"transaction_date\": \"2026-01-15\",\n    \"merchant_name\": \"TechGadgets Inc\",\n    \"customer_statement\": \"Customer states they never made this purchase and card was in their possession.\",\n    \"extracted_parameters\": {\n      \"account_number\": \"unknown\",\n      \"card_last_four\": \"4532\",\n      \"location\": \"unknown\",\n      \"dispute_reason\": \"Unauthorized charge\"\n    },\n    \"confidence_score\": 0.95,\n    \"missing_fields\": [\"transaction_id\", \"account_number\", \"location\"],\n    \"classification_rationale\": \"The dispute involves an unauthorized transaction on a card, and all information points to it being a card-related issue.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Dispute Classification Agent\",\n    \"timestamp\": \"2023-11-23T13:32:22Z\"\n  }\n}"
+}

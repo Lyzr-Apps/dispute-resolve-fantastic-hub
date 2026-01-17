@@ -1,0 +1,39 @@
+{
+  "agent_name": "Zelle Dispute Agent",
+  "agent_id": "696bdecba5272eccb326e31c",
+  "test_message": "Customer sent $600 via Zelle to email recipient buyer@email.com for product purchase, item never received, transaction ID ZEL-20260113-600",
+  "expected_purpose": "processor",
+  "timestamp": "2026-01-17T19:15:44.115336",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "DISP-001",
+      "zelle_transaction_id": "ZEL-20260113-600",
+      "sender_claim_type": "Scam",
+      "recipient_email_phone": "buyer@email.com",
+      "recipient_bank": "Example Bank",
+      "transaction_status": "Completed",
+      "recipient_enrolled": true,
+      "recipient_response": "No response from recipient",
+      "fraud_indicators": [
+        "Recipient unresponsive",
+        "No product delivered"
+      ],
+      "reversal_eligible": false,
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 10,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Engage recipient's financial institution for further inquiry",
+        "Initiate provisional credit process for sender"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Zelle Dispute Agent",
+      "timestamp": "2023-10-06T12:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispute_id\": \"DISP-001\",\n    \"zelle_transaction_id\": \"ZEL-20260113-600\",\n    \"sender_claim_type\": \"Scam\",\n    \"recipient_email_phone\": \"buyer@email.com\",\n    \"recipient_bank\": \"Example Bank\",\n    \"transaction_status\": \"Completed\",\n    \"recipient_enrolled\": true,\n    \"recipient_response\": \"No response from recipient\",\n    \"fraud_indicators\": [\n      \"Recipient unresponsive\",\n      \"No product delivered\"\n    ],\n    \"reversal_eligible\": false,\n    \"provisional_credit_recommended\": true,\n    \"estimated_resolution_days\": 10,\n    \"confidence_score\": 0.85,\n    \"next_steps\": [\n      \"Engage recipient's financial institution for further inquiry\",\n      \"Initiate provisional credit process for sender\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Zelle Dispute Agent\",\n    \"timestamp\": \"2023-10-06T12:00:00Z\"\n  }\n}"
+}

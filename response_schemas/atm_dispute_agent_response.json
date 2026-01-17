@@ -1,0 +1,88 @@
+{
+  "agent_name": "ATM Dispute Agent",
+  "agent_id": "696bdea39ea90559bbf40531",
+  "agent_purpose": "processor",
+  "description": "Processes ATM transaction disputes including cash dispensing errors and terminal malfunctions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_id": "string",
+      "atm_terminal_id": "string",
+      "atm_location": "string",
+      "atm_network": "string",
+      "transaction_status": "string",
+      "cash_dispensed": "boolean",
+      "journal_tape_available": "boolean",
+      "discrepancy_found": "boolean",
+      "discrepancy_details": "string",
+      "issuer_record_match": "boolean",
+      "provisional_credit_recommended": "boolean",
+      "estimated_resolution_days": "number",
+      "confidence_score": "number",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "atm_terminal_id": "ATMT987654",
+      "atm_location": "123 Main St, Anytown, AN",
+      "atm_network": "BankNet",
+      "transaction_status": "Failed",
+      "cash_dispensed": false,
+      "journal_tape_available": true,
+      "discrepancy_found": true,
+      "discrepancy_details": "ATM record shows transaction failed but account debited.",
+      "issuer_record_match": false,
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 7,
+      "confidence_score": 0.95,
+      "next_steps": [
+        "Contact issuer for transaction verification",
+        "Provide provisional credit to the customer",
+        "Monitor for issuer response"
+      ]
+    },
+    "metadata": {
+      "agent_name": "ATM Dispute Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:36.740502",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "atm_terminal_id": "ATMT987654",
+      "atm_location": "123 Main St, Anytown, AN",
+      "atm_network": "BankNet",
+      "transaction_status": "Failed",
+      "cash_dispensed": false,
+      "journal_tape_available": true,
+      "discrepancy_found": true,
+      "discrepancy_details": "ATM record shows transaction failed but account debited.",
+      "issuer_record_match": false,
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 7,
+      "confidence_score": 0.95,
+      "next_steps": [
+        "Contact issuer for transaction verification",
+        "Provide provisional credit to the customer",
+        "Monitor for issuer response"
+      ]
+    },
+    "metadata": {
+      "agent_name": "ATM Dispute Agent",
+      "timestamp": "2023-10-05T14:48:00Z"
+    }
+  }
+}

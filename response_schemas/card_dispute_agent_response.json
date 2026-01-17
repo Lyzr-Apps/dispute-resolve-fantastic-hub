@@ -1,0 +1,102 @@
+{
+  "agent_name": "Card Dispute Agent",
+  "agent_id": "696bde909ea90559bbf4052a",
+  "agent_purpose": "processor",
+  "description": "Processes credit/debit card disputes including fraud claims and unauthorized transactions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_id": "string",
+      "card_network": "string",
+      "chargeback_eligible": "boolean",
+      "chargeback_reason_code": "string",
+      "merchant_response": "string",
+      "evidence_package": {
+        "transaction_receipt": "boolean",
+        "cardholder_statement": "boolean",
+        "merchant_documentation": "boolean",
+        "fraud_indicators": [
+          "string"
+        ]
+      },
+      "provisional_credit_recommended": "boolean",
+      "estimated_resolution_days": "number",
+      "compliance_status": "string",
+      "confidence_score": "number",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "123456789",
+      "card_network": "Visa",
+      "chargeback_eligible": true,
+      "chargeback_reason_code": "10.4",
+      "merchant_response": "Merchant did not respond to inquiry",
+      "evidence_package": {
+        "transaction_receipt": true,
+        "cardholder_statement": true,
+        "merchant_documentation": false,
+        "fraud_indicators": [
+          "Suspicious IP address",
+          "Unusual purchase location"
+        ]
+      },
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 45,
+      "compliance_status": "Regulation Z",
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Submit chargeback to card network",
+        "Notify cardholder of provisional credit",
+        "Review additional merchant responses if received"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Card Dispute Agent",
+      "timestamp": "2023-10-14T15:52:01Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:34.094686",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "123456789",
+      "card_network": "Visa",
+      "chargeback_eligible": true,
+      "chargeback_reason_code": "10.4",
+      "merchant_response": "Merchant did not respond to inquiry",
+      "evidence_package": {
+        "transaction_receipt": true,
+        "cardholder_statement": true,
+        "merchant_documentation": false,
+        "fraud_indicators": [
+          "Suspicious IP address",
+          "Unusual purchase location"
+        ]
+      },
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 45,
+      "compliance_status": "Regulation Z",
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Submit chargeback to card network",
+        "Notify cardholder of provisional credit",
+        "Review additional merchant responses if received"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Card Dispute Agent",
+      "timestamp": "2023-10-14T15:52:01Z"
+    }
+  }
+}

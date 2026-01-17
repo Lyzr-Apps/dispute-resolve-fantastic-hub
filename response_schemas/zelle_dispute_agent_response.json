@@ -1,0 +1,94 @@
+{
+  "agent_name": "Zelle Dispute Agent",
+  "agent_id": "696bdecba5272eccb326e31c",
+  "agent_purpose": "processor",
+  "description": "Processes Zelle payment disputes including scams and non-delivery of goods/services",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_id": "string",
+      "zelle_transaction_id": "string",
+      "sender_claim_type": "string",
+      "recipient_email_phone": "string",
+      "recipient_bank": "string",
+      "transaction_status": "string",
+      "recipient_enrolled": "boolean",
+      "recipient_response": "string",
+      "fraud_indicators": [
+        "string"
+      ],
+      "reversal_eligible": "boolean",
+      "provisional_credit_recommended": "boolean",
+      "estimated_resolution_days": "number",
+      "confidence_score": "number",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "zelle_transaction_id": "ZT987654321",
+      "sender_claim_type": "Fraud",
+      "recipient_email_phone": "recipient@example.com",
+      "recipient_bank": "Example Bank",
+      "transaction_status": "Completed",
+      "recipient_enrolled": true,
+      "recipient_response": "No response yet",
+      "fraud_indicators": [
+        "unusual transaction amount",
+        "first-time payee"
+      ],
+      "reversal_eligible": true,
+      "provisional_credit_recommended": false,
+      "estimated_resolution_days": 7,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Await recipient bank response",
+        "Notify sender of investigation status"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Zelle Dispute Agent",
+      "timestamp": "2023-11-01T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:42.064849",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "zelle_transaction_id": "ZT987654321",
+      "sender_claim_type": "Fraud",
+      "recipient_email_phone": "recipient@example.com",
+      "recipient_bank": "Example Bank",
+      "transaction_status": "Completed",
+      "recipient_enrolled": true,
+      "recipient_response": "No response yet",
+      "fraud_indicators": [
+        "unusual transaction amount",
+        "first-time payee"
+      ],
+      "reversal_eligible": true,
+      "provisional_credit_recommended": false,
+      "estimated_resolution_days": 7,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Await recipient bank response",
+        "Notify sender of investigation status"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Zelle Dispute Agent",
+      "timestamp": "2023-11-01T12:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "agent_name": "Evidence Analysis Agent",
+  "agent_id": "696bdef59ea90559bbf4054f",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes and aggregates evidence from multiple sources to assess dispute validity and completeness",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_id": "string",
+      "evidence_sources": [
+        "any"
+      ],
+      "documents_collected": {
+        "customer_statements": "number",
+        "transaction_receipts": "number",
+        "merchant_responses": "number",
+        "network_logs": "number",
+        "fraud_reports": "number"
+      },
+      "authenticity_validation": {
+        "all_authentic": "boolean",
+        "suspicious_documents": [
+          "any"
+        ],
+        "validation_details": "string"
+      },
+      "evidence_completeness_score": "number",
+      "evidence_consistency_score": "number",
+      "overall_confidence_score": "number",
+      "discrepancies_found": [
+        "any"
+      ],
+      "human_review_required": "boolean",
+      "human_review_reason": "string",
+      "recommendation": "string",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "dispute_id": "",
+      "evidence_sources": [],
+      "documents_collected": {
+        "customer_statements": 0,
+        "transaction_receipts": 0,
+        "merchant_responses": 0,
+        "network_logs": 0,
+        "fraud_reports": 0
+      },
+      "authenticity_validation": {
+        "all_authentic": false,
+        "suspicious_documents": [],
+        "validation_details": "No data provided for analysis."
+      },
+      "evidence_completeness_score": 0,
+      "evidence_consistency_score": 0,
+      "overall_confidence_score": 0,
+      "discrepancies_found": [],
+      "human_review_required": true,
+      "human_review_reason": "No data available for analysis; cannot complete validation.",
+      "recommendation": "Escalate",
+      "next_steps": [
+        "Collect sample data for testing and resubmit for analysis."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Evidence Analysis Agent",
+      "timestamp": "2023-11-25T04:24:15Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:47.827239",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "dispute_id": "",
+      "evidence_sources": [],
+      "documents_collected": {
+        "customer_statements": 0,
+        "transaction_receipts": 0,
+        "merchant_responses": 0,
+        "network_logs": 0,
+        "fraud_reports": 0
+      },
+      "authenticity_validation": {
+        "all_authentic": false,
+        "suspicious_documents": [],
+        "validation_details": "No data provided for analysis."
+      },
+      "evidence_completeness_score": 0,
+      "evidence_consistency_score": 0,
+      "overall_confidence_score": 0,
+      "discrepancies_found": [],
+      "human_review_required": true,
+      "human_review_reason": "No data available for analysis; cannot complete validation.",
+      "recommendation": "Escalate",
+      "next_steps": [
+        "Collect sample data for testing and resubmit for analysis."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Evidence Analysis Agent",
+      "timestamp": "2023-11-25T04:24:15Z"
+    }
+  }
+}

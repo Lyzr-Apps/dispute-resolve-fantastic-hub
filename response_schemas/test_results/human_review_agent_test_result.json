@@ -1,0 +1,61 @@
+{
+  "agent_name": "Human Review Agent",
+  "agent_id": "696bdf319ea90559bbf4055e",
+  "test_message": "Review escalated case DISP-2026-001: Card fraud dispute $1250, confidence score 72% (below 85% threshold), conflicting evidence: merchant provided delivery signature but customer denies receipt, high-value transaction requires analyst decision",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-01-17T19:15:56.779783",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "case_id": "DISP-2026-001",
+      "dispute_type": "Card Fraud",
+      "escalation_reason": "Conflicting evidence; High-value transaction requiring analyst decision",
+      "evidence_package": {
+        "customer_documents": [
+          "Statement denying receipt",
+          "Bank statement showing transaction"
+        ],
+        "merchant_responses": [
+          "Delivery signature provided"
+        ],
+        "network_logs": [
+          "Transaction time stamp",
+          "IP address log at time of transaction"
+        ],
+        "fraud_reports": [
+          "Previous dispute records",
+          "Fraudulent activity alert from bank"
+        ]
+      },
+      "confidence_breakdown": {
+        "classification_confidence": 0.72,
+        "evidence_completeness": 0.68,
+        "evidence_consistency": 0.55,
+        "overall_confidence": 0.72
+      },
+      "recommended_action": "Request More Info",
+      "analyst_decision": "Pending",
+      "analyst_notes": "",
+      "decision_rationale": "",
+      "model_feedback": {
+        "feedback_captured": false,
+        "improvement_areas": [
+          "Enhance evidence consistency checks",
+          "Improve fraud detection heuristics"
+        ]
+      },
+      "next_steps": [
+        "Contact customer for additional verification of non-receipt",
+        "Verify delivery signature authenticity",
+        "Assess transaction against known fraud patterns"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Human Review Agent",
+      "timestamp": "2023-10-25T14:48:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"case_id\": \"DISP-2026-001\",\n    \"dispute_type\": \"Card Fraud\",\n    \"escalation_reason\": \"Conflicting evidence; High-value transaction requiring analyst decision\",\n    \"evidence_package\": {\n      \"customer_documents\": [\n        \"Statement denying receipt\",\n        \"Bank statement showing transaction\"\n      ],\n      \"merchant_responses\": [\n        \"Delivery signature provided\"\n      ],\n      \"network_logs\": [\n        \"Transaction time stamp\",\n        \"IP address log at time of transaction\"\n      ],\n      \"fraud_reports\": [\n        \"Previous dispute records\",\n        \"Fraudulent activity alert from bank\"\n      ]\n    },\n    \"confidence_breakdown\": {\n      \"classification_confidence\": 0.72,\n      \"evidence_completeness\": 0.68,\n      \"evidence_consistency\": 0.55,\n      \"overall_confidence\": 0.72\n    },\n    \"recommended_action\": \"Request More Info\",\n    \"analyst_decision\": \"Pending\",\n    \"analyst_notes\": \"\",\n    \"decision_rationale\": \"\",\n    \"model_feedback\": {\n      \"feedback_captured\": false,\n      \"improvement_areas\": [\n        \"Enhance evidence consistency checks\",\n        \"Improve fraud detection heuristics\"\n      ]\n    },\n    \"next_steps\": [\n      \"Contact customer for additional verification of non-receipt\",\n      \"Verify delivery signature authenticity\",\n      \"Assess transaction against known fraud patterns\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Human Review Agent\",\n    \"timestamp\": \"2023-10-25T14:48:00Z\"\n  }\n}"
+}

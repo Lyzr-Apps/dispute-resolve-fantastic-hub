@@ -1,0 +1,83 @@
+{
+  "agent_name": "Dispute Classification Agent",
+  "agent_id": "696bde77a5272eccb326e30e",
+  "agent_purpose": "classification",
+  "description": "Classifies customer dispute reports into specific dispute types (Card, ATM, ACH, Zelle, Auth Hold) and extracts key transaction parameters",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_type": "string",
+      "transaction_id": "string",
+      "amount": "number",
+      "transaction_date": "string",
+      "merchant_name": "string",
+      "customer_statement": "string",
+      "extracted_parameters": {
+        "account_number": "string",
+        "card_last_four": "string",
+        "location": "string",
+        "dispute_reason": "string"
+      },
+      "confidence_score": "number",
+      "missing_fields": [
+        "any"
+      ],
+      "classification_rationale": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_type": "Card",
+      "transaction_id": "1234567890",
+      "amount": 100.5,
+      "transaction_date": "2023-10-01T14:30:00Z",
+      "merchant_name": "Example Merchant",
+      "customer_statement": "I didn't authorize this transaction.",
+      "extracted_parameters": {
+        "account_number": "987654321",
+        "card_last_four": "1234",
+        "location": "New York, NY",
+        "dispute_reason": "Unauthorized transaction"
+      },
+      "confidence_score": 0.95,
+      "missing_fields": [],
+      "classification_rationale": "Based on the customer's statement and matching transaction details, the dispute falls under the Card category."
+    },
+    "metadata": {
+      "agent_name": "Dispute Classification Agent",
+      "timestamp": "2023-10-05T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:28.804521",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_type": "Card",
+      "transaction_id": "1234567890",
+      "amount": 100.5,
+      "transaction_date": "2023-10-01T14:30:00Z",
+      "merchant_name": "Example Merchant",
+      "customer_statement": "I didn't authorize this transaction.",
+      "extracted_parameters": {
+        "account_number": "987654321",
+        "card_last_four": "1234",
+        "location": "New York, NY",
+        "dispute_reason": "Unauthorized transaction"
+      },
+      "confidence_score": 0.95,
+      "missing_fields": [],
+      "classification_rationale": "Based on the customer's statement and matching transaction details, the dispute falls under the Card category."
+    },
+    "metadata": {
+      "agent_name": "Dispute Classification Agent",
+      "timestamp": "2023-10-05T12:00:00Z"
+    }
+  }
+}

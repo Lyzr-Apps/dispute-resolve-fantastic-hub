@@ -1,0 +1,43 @@
+{
+  "agent_name": "Card Dispute Agent",
+  "agent_id": "696bde909ea90559bbf4052a",
+  "test_message": "Process card fraud dispute for transaction VIS-20260115-4532-1250, amount $1250, merchant TechGadgets Inc, cardholder denies authorization",
+  "expected_purpose": "processor",
+  "timestamp": "2026-01-17T19:15:34.593454",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "VIS-20260115-4532-1250",
+      "card_network": "Visa",
+      "chargeback_eligible": true,
+      "chargeback_reason_code": "10.4",
+      "merchant_response": "Pending",
+      "evidence_package": {
+        "transaction_receipt": false,
+        "cardholder_statement": true,
+        "merchant_documentation": false,
+        "fraud_indicators": [
+          "Cardholder denies authorization",
+          "Unrecognized merchant",
+          "Unusual transaction amount"
+        ]
+      },
+      "provisional_credit_recommended": true,
+      "estimated_resolution_days": 45,
+      "compliance_status": "Regulation E",
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Await merchant response",
+        "Monitor cardholder account for provisional credit issuance",
+        "Compile additional documentation if required"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Card Dispute Agent",
+      "timestamp": "2023-11-24T11:16:20Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"dispute_id\": \"VIS-20260115-4532-1250\",\n    \"card_network\": \"Visa\",\n    \"chargeback_eligible\": true,\n    \"chargeback_reason_code\": \"10.4\",\n    \"merchant_response\": \"Pending\",\n    \"evidence_package\": {\n      \"transaction_receipt\": false,\n      \"cardholder_statement\": true,\n      \"merchant_documentation\": false,\n      \"fraud_indicators\": [\"Cardholder denies authorization\", \"Unrecognized merchant\", \"Unusual transaction amount\"]\n    },\n    \"provisional_credit_recommended\": true,\n    \"estimated_resolution_days\": 45,\n    \"compliance_status\": \"Regulation E\",\n    \"confidence_score\": 0.85,\n    \"next_steps\": [\n      \"Await merchant response\",\n      \"Monitor cardholder account for provisional credit issuance\",\n      \"Compile additional documentation if required\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Card Dispute Agent\",\n    \"timestamp\": \"2023-11-24T11:16:20Z\"\n  }\n}"
+}

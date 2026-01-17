@@ -1,0 +1,130 @@
+{
+  "agent_name": "Compliance Logging Agent",
+  "agent_id": "696bdf4a9ea90559bbf40563",
+  "agent_purpose": "custom",
+  "description": "Maintains audit trails and compliance logs for regulatory requirements (Reg E, Reg Z)",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "audit_log_id": "string",
+      "case_id": "string",
+      "system_actions_logged": [
+        "string"
+      ],
+      "inter_bank_communications": [
+        {
+          "timestamp": "string",
+          "communication_type": "string",
+          "source": "string",
+          "destination": "string",
+          "content_summary": "string"
+        }
+      ],
+      "audit_trail_complete": "boolean",
+      "missing_documentation": [
+        "any"
+      ],
+      "regulatory_compliance": {
+        "regulation_e_compliant": "boolean",
+        "regulation_z_compliant": "boolean",
+        "compliance_gaps": [
+          "any"
+        ]
+      },
+      "report_generated": "boolean",
+      "report_id": "string",
+      "compliance_violations_found": "boolean",
+      "violation_details": [
+        "any"
+      ],
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "audit_log_id": "log_123456",
+      "case_id": "case_78910",
+      "system_actions_logged": [
+        "Transaction processed between Bank A and Bank B",
+        "User authentication verified"
+      ],
+      "inter_bank_communications": [
+        {
+          "timestamp": "2023-10-04T14:48:00Z",
+          "communication_type": "SWIFT message",
+          "source": "Bank A",
+          "destination": "Bank B",
+          "content_summary": "Funds transfer instruction for $10,000"
+        }
+      ],
+      "audit_trail_complete": true,
+      "missing_documentation": [],
+      "regulatory_compliance": {
+        "regulation_e_compliant": true,
+        "regulation_z_compliant": true,
+        "compliance_gaps": []
+      },
+      "report_generated": true,
+      "report_id": "report_345678",
+      "compliance_violations_found": false,
+      "violation_details": [],
+      "next_steps": [
+        "Continue monitoring transactions",
+        "Prepare next quarterly compliance report"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance Logging Agent",
+      "timestamp": "2023-10-04T14:50:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:56.032046",
+  "test_message_used": "Provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "audit_log_id": "log_123456",
+      "case_id": "case_78910",
+      "system_actions_logged": [
+        "Transaction processed between Bank A and Bank B",
+        "User authentication verified"
+      ],
+      "inter_bank_communications": [
+        {
+          "timestamp": "2023-10-04T14:48:00Z",
+          "communication_type": "SWIFT message",
+          "source": "Bank A",
+          "destination": "Bank B",
+          "content_summary": "Funds transfer instruction for $10,000"
+        }
+      ],
+      "audit_trail_complete": true,
+      "missing_documentation": [],
+      "regulatory_compliance": {
+        "regulation_e_compliant": true,
+        "regulation_z_compliant": true,
+        "compliance_gaps": []
+      },
+      "report_generated": true,
+      "report_id": "report_345678",
+      "compliance_violations_found": false,
+      "violation_details": [],
+      "next_steps": [
+        "Continue monitoring transactions",
+        "Prepare next quarterly compliance report"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Compliance Logging Agent",
+      "timestamp": "2023-10-04T14:50:00Z"
+    }
+  }
+}

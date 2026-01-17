@@ -1,0 +1,150 @@
+{
+  "agent_name": "Human Review Agent",
+  "agent_id": "696bdf319ea90559bbf4055e",
+  "agent_purpose": "assistant",
+  "description": "Prepares escalated cases for human analyst review when automated confidence is below threshold or conflicting evidence exists",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "case_id": "string",
+      "dispute_type": "string",
+      "escalation_reason": "string",
+      "evidence_package": {
+        "customer_documents": [
+          "string"
+        ],
+        "merchant_responses": [
+          "string"
+        ],
+        "network_logs": [
+          "string"
+        ],
+        "fraud_reports": [
+          "string"
+        ]
+      },
+      "confidence_breakdown": {
+        "classification_confidence": "number",
+        "evidence_completeness": "number",
+        "evidence_consistency": "number",
+        "overall_confidence": "number"
+      },
+      "recommended_action": "string",
+      "analyst_decision": "string",
+      "analyst_notes": "string",
+      "decision_rationale": "string",
+      "model_feedback": {
+        "feedback_captured": "boolean",
+        "improvement_areas": [
+          "string"
+        ]
+      },
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "case_id": "12345XYZ",
+      "dispute_type": "Fraudulent Transaction",
+      "escalation_reason": "High Dollar Amount",
+      "evidence_package": {
+        "customer_documents": [
+          "ID_verification.pdf",
+          "transaction_receipt.png"
+        ],
+        "merchant_responses": [
+          "merchant_statement.pdf"
+        ],
+        "network_logs": [
+          "network_activity.log"
+        ],
+        "fraud_reports": [
+          "fraud_report_2023.pdf"
+        ]
+      },
+      "confidence_breakdown": {
+        "classification_confidence": 0.85,
+        "evidence_completeness": 0.9,
+        "evidence_consistency": 0.88,
+        "overall_confidence": 0.87
+      },
+      "recommended_action": "Approve",
+      "analyst_decision": "Pending",
+      "analyst_notes": "",
+      "decision_rationale": "",
+      "model_feedback": {
+        "feedback_captured": false,
+        "improvement_areas": [
+          "fraud_detection",
+          "evidence_matching"
+        ]
+      },
+      "next_steps": [
+        "Await analyst review",
+        "Prepare additional documentation if requested"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Human Review Agent",
+      "timestamp": "2023-10-01T14:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:52.413159",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "case_id": "12345XYZ",
+      "dispute_type": "Fraudulent Transaction",
+      "escalation_reason": "High Dollar Amount",
+      "evidence_package": {
+        "customer_documents": [
+          "ID_verification.pdf",
+          "transaction_receipt.png"
+        ],
+        "merchant_responses": [
+          "merchant_statement.pdf"
+        ],
+        "network_logs": [
+          "network_activity.log"
+        ],
+        "fraud_reports": [
+          "fraud_report_2023.pdf"
+        ]
+      },
+      "confidence_breakdown": {
+        "classification_confidence": 0.85,
+        "evidence_completeness": 0.9,
+        "evidence_consistency": 0.88,
+        "overall_confidence": 0.87
+      },
+      "recommended_action": "Approve",
+      "analyst_decision": "Pending",
+      "analyst_notes": "",
+      "decision_rationale": "",
+      "model_feedback": {
+        "feedback_captured": false,
+        "improvement_areas": [
+          "fraud_detection",
+          "evidence_matching"
+        ]
+      },
+      "next_steps": [
+        "Await analyst review",
+        "Prepare additional documentation if requested"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Human Review Agent",
+      "timestamp": "2023-10-01T14:00:00Z"
+    }
+  }
+}

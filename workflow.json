@@ -1,0 +1,292 @@
+{
+  "workflow_name": "Banking Dispute Resolution System",
+  "description": "Complete multi-agent system for processing banking disputes across Card, ATM, ACH, Zelle, and Authorization Hold transactions",
+  "agents": [
+    {
+      "agent_id": "696bde77a5272eccb326e30e",
+      "name": "Dispute Classification Agent",
+      "type": "Independent",
+      "description": "Analyzes incoming dispute details, documents, and customer statements to classify dispute type (Card/ATM/ACH/Zelle/Auth Hold) and extract key parameters including transaction IDs, amounts, dates, and merchant information",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdf169ea90559bbf40554",
+      "name": "Case Processing Coordinator",
+      "type": "Manager",
+      "description": "Orchestrates dispute resolution workflow by routing classified cases to appropriate specialized sub-agents, aggregating responses, calculating overall confidence scores, and determining autonomous vs. human review path",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        {
+          "id": "696bde909ea90559bbf4052a",
+          "name": "Card Dispute Agent"
+        },
+        {
+          "id": "696bdea39ea90559bbf40531",
+          "name": "ATM Dispute Agent"
+        },
+        {
+          "id": "696bdeb7a5272eccb326e31b",
+          "name": "ACH Dispute Agent"
+        },
+        {
+          "id": "696bdecba5272eccb326e31c",
+          "name": "Zelle Dispute Agent"
+        },
+        {
+          "id": "696bdee0a5272eccb326e32c",
+          "name": "Auth Hold Dispute Agent"
+        },
+        {
+          "id": "696bdef59ea90559bbf4054f",
+          "name": "Evidence Analysis Agent"
+        }
+      ]
+    },
+    {
+      "agent_id": "696bde909ea90559bbf4052a",
+      "name": "Card Dispute Agent",
+      "type": "Sub-Agent",
+      "description": "Processes card billing errors and fraud disputes by communicating with issuer systems, querying card network (Visa/MC/Amex) chargeback portals, retrieving merchant acquirer responses, and compiling evidence packages per Regulation E/Z requirements",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdea39ea90559bbf40531",
+      "name": "ATM Dispute Agent",
+      "type": "Sub-Agent",
+      "description": "Handles ATM transaction disputes by querying ATM network logs, retrieving terminal journal tapes, analyzing cash dispensing records, and cross-referencing with issuer transaction records",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdeb7a5272eccb326e31b",
+      "name": "ACH Dispute Agent",
+      "type": "Sub-Agent",
+      "description": "Manages ACH electronic transfer disputes by interfacing with RDFI/ODFI systems, submitting return requests through ACH network, tracking settlement timelines, and compiling originator response documentation",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdecba5272eccb326e31c",
+      "name": "Zelle Dispute Agent",
+      "type": "Sub-Agent",
+      "description": "Processes Zelle payment disputes by querying Zelle network transaction records, communicating with receiving financial institution, and managing sender/recipient claim documentation",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdee0a5272eccb326e32c",
+      "name": "Auth Hold Dispute Agent",
+      "type": "Sub-Agent",
+      "description": "Resolves authorization hold disputes by querying pre-posting transaction records, communicating with merchant acquirers for release requests, and monitoring hold expiration timelines",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdef59ea90559bbf4054f",
+      "name": "Evidence Analysis Agent",
+      "type": "Sub-Agent",
+      "description": "Aggregates evidence from all touchpoints, validates document authenticity, calculates confidence scores based on evidence completeness and consistency, and flags discrepancies requiring human attention",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdf319ea90559bbf4055e",
+      "name": "Human Review Agent",
+      "type": "Independent",
+      "description": "Presents escalated cases to analysts with full evidence packages, confidence breakdowns, and recommended actions; captures analyst decisions and feeds outcomes back for model improvement",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.4,
+      "top_p": 1
+    },
+    {
+      "agent_id": "696bdf4a9ea90559bbf40563",
+      "name": "Compliance Logging Agent",
+      "type": "Independent",
+      "description": "Continuously monitors all system actions, logs inter-bank communications with timestamps, maintains audit trails, generates regulatory reports, and ensures Reg E/Z compliance documentation",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.1,
+      "top_p": 1
+    }
+  ],
+  "workflow_graph": {
+    "nodes": [
+      {
+        "id": "dispute_input",
+        "type": "Input",
+        "label": "Dispute Submission",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "classification_agent",
+        "type": "Agent",
+        "label": "Dispute Classification Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bde77a5272eccb326e30e"
+      },
+      {
+        "id": "case_coordinator",
+        "type": "Agent",
+        "label": "Case Processing Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "696bdf169ea90559bbf40554"
+      },
+      {
+        "id": "card_dispute_agent",
+        "type": "Agent",
+        "label": "Card Dispute Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bde909ea90559bbf4052a"
+      },
+      {
+        "id": "atm_dispute_agent",
+        "type": "Agent",
+        "label": "ATM Dispute Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdea39ea90559bbf40531"
+      },
+      {
+        "id": "ach_dispute_agent",
+        "type": "Agent",
+        "label": "ACH Dispute Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdeb7a5272eccb326e31b"
+      },
+      {
+        "id": "zelle_dispute_agent",
+        "type": "Agent",
+        "label": "Zelle Dispute Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdecba5272eccb326e31c"
+      },
+      {
+        "id": "auth_hold_agent",
+        "type": "Agent",
+        "label": "Auth Hold Dispute Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdee0a5272eccb326e32c"
+      },
+      {
+        "id": "evidence_agent",
+        "type": "Agent",
+        "label": "Evidence Analysis Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdef59ea90559bbf4054f"
+      },
+      {
+        "id": "human_review_agent",
+        "type": "Agent",
+        "label": "Human Review Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdf319ea90559bbf4055e"
+      },
+      {
+        "id": "compliance_agent",
+        "type": "Agent",
+        "label": "Compliance Logging Agent",
+        "nodeCategory": "agent",
+        "agent_id": "696bdf4a9ea90559bbf40563"
+      },
+      {
+        "id": "resolution_output",
+        "type": "Output",
+        "label": "Resolution Result",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "dispute_input",
+        "target": "classification_agent"
+      },
+      {
+        "source": "classification_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "card_dispute_agent"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "atm_dispute_agent"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "ach_dispute_agent"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "zelle_dispute_agent"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "auth_hold_agent"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "evidence_agent"
+      },
+      {
+        "source": "card_dispute_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "atm_dispute_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "ach_dispute_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "zelle_dispute_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "auth_hold_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "evidence_agent",
+        "target": "case_coordinator"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "human_review_agent"
+      },
+      {
+        "source": "case_coordinator",
+        "target": "resolution_output"
+      },
+      {
+        "source": "human_review_agent",
+        "target": "resolution_output"
+      },
+      {
+        "source": "compliance_agent",
+        "target": "resolution_output"
+      }
+    ]
+  }
+}

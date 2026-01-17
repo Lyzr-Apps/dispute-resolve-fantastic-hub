@@ -1,0 +1,39 @@
+{
+  "agent_name": "Case Processing Coordinator",
+  "agent_id": "696bdf169ea90559bbf40554",
+  "test_message": "Process classified dispute: Type=Card, TransactionID=VIS-20260115-4532-1250, Amount=$1250, Date=01/15/2026, Merchant=TechGadgets Inc, Category=Fraud",
+  "expected_purpose": "orchestration",
+  "timestamp": "2026-01-17T19:18:38.645099",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "case_id": "VIS-20260115-4532-1250",
+      "dispute_type": "Card",
+      "sub_agent_results": [
+        {
+          "agent_name": "Fraud Detection Agent",
+          "analysis": "Analyzed transaction for common fraud patterns matched with previous known fraudulent activities",
+          "recommendation": "Approve refund",
+          "confidence": 0.95
+        },
+        {
+          "agent_name": "Merchant Verification Agent",
+          "analysis": "Checked merchant's fraud history and current transaction consistency",
+          "recommendation": "Flag for review",
+          "confidence": 0.78
+        }
+      ],
+      "overall_confidence": 0.865,
+      "resolution_path": "autonomous",
+      "final_recommendation": "Issue refund due to high confidence in fraud detection",
+      "reasoning": "The Fraud Detection Agent's high confidence score justifies an autonomous resolution with a refund."
+    },
+    "metadata": {
+      "agent_name": "Case Processing Coordinator",
+      "timestamp": "2026-01-16T09:00:00Z"
+    }
+  },
+  "raw_response": "{\"status\":\"success\",\"result\":{\"case_id\":\"VIS-20260115-4532-1250\",\"dispute_type\":\"Card\",\"sub_agent_results\":[{\"agent_name\":\"Fraud Detection Agent\",\"analysis\":\"Analyzed transaction for common fraud patterns matched with previous known fraudulent activities\",\"recommendation\":\"Approve refund\",\"confidence\":0.95},{\"agent_name\":\"Merchant Verification Agent\",\"analysis\":\"Checked merchant's fraud history and current transaction consistency\",\"recommendation\":\"Flag for review\",\"confidence\":0.78}],\"overall_confidence\":0.865,\"resolution_path\":\"autonomous\",\"final_recommendation\":\"Issue refund due to high confidence in fraud detection\",\"reasoning\":\"The Fraud Detection Agent's high confidence score justifies an autonomous resolution with a refund.\"},\"metadata\":{\"agent_name\":\"Case Processing Coordinator\",\"timestamp\":\"2026-01-16T09:00:00Z\"}}"
+}

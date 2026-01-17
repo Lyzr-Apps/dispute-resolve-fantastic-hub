@@ -1,0 +1,92 @@
+{
+  "agent_name": "Auth Hold Dispute Agent",
+  "agent_id": "696bdee0a5272eccb326e32c",
+  "agent_purpose": "processor",
+  "description": "Processes authorization hold disputes for transactions that were not completed but funds remain held",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "dispute_id": "string",
+      "authorization_code": "string",
+      "merchant_name": "string",
+      "hold_amount": "number",
+      "hold_placed_date": "string",
+      "hold_expiration_date": "string",
+      "days_until_expiration": "number",
+      "merchant_response": "string",
+      "release_request_sent": "boolean",
+      "release_eligible": "boolean",
+      "actual_transaction_amount": "number",
+      "amount_mismatch": "boolean",
+      "provisional_credit_recommended": "boolean",
+      "estimated_resolution_days": "number",
+      "confidence_score": "number",
+      "next_steps": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "authorization_code": "AUTH987654",
+      "merchant_name": "Example Store",
+      "hold_amount": 100.0,
+      "hold_placed_date": "2023-10-01T08:30:00Z",
+      "hold_expiration_date": "2023-10-08T08:30:00Z",
+      "days_until_expiration": 3,
+      "merchant_response": "Pending",
+      "release_request_sent": true,
+      "release_eligible": false,
+      "actual_transaction_amount": 95.0,
+      "amount_mismatch": true,
+      "provisional_credit_recommended": false,
+      "estimated_resolution_days": 7,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Follow up with merchant for response",
+        "Re-evaluate eligibility in 3 days"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Auth Hold Dispute Agent",
+      "timestamp": "2023-10-05T10:45:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-17T19:16:45.194196",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "dispute_id": "D123456789",
+      "authorization_code": "AUTH987654",
+      "merchant_name": "Example Store",
+      "hold_amount": 100.0,
+      "hold_placed_date": "2023-10-01T08:30:00Z",
+      "hold_expiration_date": "2023-10-08T08:30:00Z",
+      "days_until_expiration": 3,
+      "merchant_response": "Pending",
+      "release_request_sent": true,
+      "release_eligible": false,
+      "actual_transaction_amount": 95.0,
+      "amount_mismatch": true,
+      "provisional_credit_recommended": false,
+      "estimated_resolution_days": 7,
+      "confidence_score": 0.85,
+      "next_steps": [
+        "Follow up with merchant for response",
+        "Re-evaluate eligibility in 3 days"
+      ]
+    },
+    "metadata": {
+      "agent_name": "Auth Hold Dispute Agent",
+      "timestamp": "2023-10-05T10:45:00Z"
+    }
+  }
+}
